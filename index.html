@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>findIT - Platform</title>
+    <!-- Include all CSS files -->
+    <link rel="stylesheet" href="Welcome.css">
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="Login.css">
+    <link rel="stylesheet" href="Signup.css">
+    <link rel="stylesheet" href="Mainn.css">
+    <link rel="stylesheet" href="Lost.css">
+    <link rel="stylesheet" href="Found.css">
+    <link rel="stylesheet" href="Claim.css">
+    <style>
+        /* Simple router logic for raw HTML demo */
+        #welcome-page {
+            display: flex;
+        }
+
+        #home-page {
+            display: none;
+        }
+
+        #login-page {
+            display: none;
+        }
+
+        #signup-page {
+            display: none;
+        }
+
+        #mainn-page {
+            display: none;
+        }
+
+        #lost-page {
+            display: none;
+        }
+
+        #found-page {
+            display: none;
+        }
+
+        #claim-page {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= WELCOME PAGE VIEW ================= -->
+    <div id="welcome-page" class="welcome-page-wrapper">
+        <div class="bg-glow-effect"></div>
+        <div class="welcome-card-content">
+            <div class="brand-logo-container">
+                <svg class="findit-logo-svg" width="110" height="110" viewBox="0 0 100 100" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#E0F2F5" stroke="#0077FF" stroke-width="4" />
+                    <path d="M62 62 L 78 78" stroke="#0052FF" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="45" cy="45" r="22" fill="#D2EBF0" stroke="#0077FF" stroke-width="6" />
+                    <circle cx="45" cy="45" r="8" fill="#0052FF" />
+                    <path d="M25 25 L30 15 L35 25 L45 30 L35 35 L30 45 L25 35 L15 30 Z" fill="#00A3FF" opacity="0.8" />
+                </svg>
+            </div>
+
+            <h1 class="findit-app-title" style="margin-bottom: 0.5rem; font-size: 4rem;">findIT</h1>
+
+            <p class="findit-app-subtitle"
+                style="font-size: 1.6rem; color: #1a3f7a; line-height: 1.4; margin-bottom: 3.5rem;">
+                Find what you lost, Return what you found
+            </p>
+
+            <div class="start-btn-container">
+                <button class="findit-start-btn" onclick="navigateTo('home')">
+                    Start
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HOME PAGE VIEW ================= -->
+    <div id="home-page" class="home-page-container">
+        <header class="home-header">
+            <div class="home-logo">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#E0F2F5" stroke="#0077FF" stroke-width="4" />
+                    <path d="M62 62 L 78 78" stroke="#0052FF" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="45" cy="45" r="22" fill="#D2EBF0" stroke="#0077FF" stroke-width="6" />
+                    <circle cx="45" cy="45" r="8" fill="#0052FF" />
+                    <path d="M25 25 L30 15 L35 25 L45 30 L35 35 L30 45 L25 35 L15 30 Z" fill="#00A3FF" opacity="0.8" />
+                </svg>
+                <h2>findIT</h2>
+            </div>
+            <nav class="home-nav-links">
+                <button class="nav-btn" onclick="navigateTo('login')">Login / Signup</button>
+            </nav>
+        </header>
+
+        <main class="main-content-layout">
+            <section class="about-section">
+                <h1 class="about-title">Welcome to findIT</h1>
+                <p class="about-description">
+                    FindIt is a friendly platform created for our college community where students can report items
+                    they’ve lost or things they’ve found around campus. If you’ve misplaced something in places like the
+                    library, classroom, or canteen, you can post it here, and if someone finds it, they can share the
+                    details too. By bringing all lost and found reports in one place, FindIt helps students reconnect
+                    with their belongings quickly and easily.
+                </p>
+
+                <button class="get-started-btn" onclick="navigateTo('login')">
+                    Get Started!
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================= LOGIN PAGE VIEW ================= -->
+    <div id="login-page" class="login-page-container">
+        <div class="bg-glow-effect-login"></div>
+
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#E0F2F5" stroke="#0077FF" stroke-width="4" />
+                        <path d="M62 62 L 78 78" stroke="#0052FF" stroke-width="8" stroke-linecap="round" />
+                        <circle cx="45" cy="45" r="22" fill="#D2EBF0" stroke="#0077FF" stroke-width="6" />
+                        <circle cx="45" cy="45" r="8" fill="#0052FF" />
+                        <path d="M25 25 L30 15 L35 25 L45 30 L35 35 L30 45 L25 35 L15 30 Z" fill="#00A3FF"
+                            opacity="0.8" />
+                    </svg>
+                </div>
+                <h1 class="login-title">Welcome Back!</h1>
+                <p class="login-subtitle">Please enter your details to sign in</p>
+            </div>
+
+            <!-- Login form now navigates directly to mainn page and grabs username -->
+            <form class="login-form"
+                onsubmit="event.preventDefault(); window.currentUsername = document.getElementById('username').value; navigateTo('mainn');">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-submit-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="signup-prompt">
+                Don't have an account?
+                <!-- Navigates to signup page -->
+                <a href="#" onclick="navigateTo('signup')">Sign up</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="#" onclick="navigateTo('home')"
+                    style="color: #636e72; text-decoration: none; font-size: 0.9rem;">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= SIGNING UP PAGE VIEW ================= -->
+    <div id="signup-page" class="signup-page-container">
+        <div class="bg-glow-effect-signup"></div>
+
+        <div class="signup-card">
+            <div class="signup-header">
+                <div class="signup-logo">
+                    <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#E0F2F5" stroke="#0077FF" stroke-width="4" />
+                        <path d="M62 62 L 78 78" stroke="#0052FF" stroke-width="8" stroke-linecap="round" />
+                        <circle cx="45" cy="45" r="22" fill="#D2EBF0" stroke="#0077FF" stroke-width="6" />
+                        <circle cx="45" cy="45" r="8" fill="#0052FF" />
+                        <path d="M25 25 L30 15 L35 25 L45 30 L35 35 L30 45 L25 35 L15 30 Z" fill="#00A3FF"
+                            opacity="0.8" />
+                    </svg>
+                </div>
+                <h1 class="signup-title">Create Account</h1>
+                <p class="signup-subtitle">Join the findIT community today</p>
+            </div>
+
+            <!-- Signup form redirects back to login page upon success -->
+            <form class="signup-form" onsubmit="
+                event.preventDefault(); 
+                var pw = document.getElementById('new-password').value;
+                var cpw = document.getElementById('confirm-password').value;
+                if(pw !== cpw) { alert('Passwords do not match!'); return false; }
+                navigateTo('login');
+            ">
+                <div class="input-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" placeholder="Enter your college email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="new-password">Password</label>
+                    <input type="password" id="new-password" placeholder="Create password" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm password" required>
+                </div>
+
+                <button type="submit" class="signup-submit-btn">
+                    Sign Up
+                </button>
+            </form>
+
+            <div class="login-prompt">
+                Already have an account?
+                <!-- Navigates back to login -->
+                <a href="#" onclick="navigateTo('login')">Sign In</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="#" onclick="navigateTo('home')"
+                    style="color: #636e72; text-decoration: none; font-size: 0.9rem;">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= MAIN APP PAGE VIEW ================= -->
+    <div id="mainn-page" class="mainn-page-container">
+        <header class="mainn-header">
+            <div class="mainn-logo">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#E0F2F5" stroke="#0077FF" stroke-width="4" />
+                    <path d="M62 62 L 78 78" stroke="#0052FF" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="45" cy="45" r="22" fill="#D2EBF0" stroke="#0077FF" stroke-width="6" />
+                    <circle cx="45" cy="45" r="8" fill="#0052FF" />
+                    <path d="M25 25 L30 15 L35 25 L45 30 L35 35 L30 45 L25 35 L15 30 Z" fill="#00A3FF" opacity="0.8" />
+                </svg>
+                <h2>findIT</h2>
+            </div>
+
+            <div class="user-profile-section">
+                <span class="welcome-user-text" id="welcome-user-name">Hello, Student!</span>
+                <button class="logout-btn" onclick="navigateTo('login')">Logout</button>
+            </div>
+        </header>
+
+        <main class="mainn-content-layout">
+            <div class="mainn-welcome-box">
+                <h1 class="mainn-title">Welcome</h1>
+                <p class="mainn-subtitle">What would you like to do today?</p>
+            </div>
+
+            <div class="dashboard-action-cards">
+                <!-- Option 1: Report Lost Item -->
+                <div class="action-card report-lost" onclick="navigateTo('lost')">
+                    <div class="card-icon-container">
+                        <span>🔍</span>
+                    </div>
+                    <h3 class="card-title">Lost Something?</h3>
+                    <p class="card-description">Did you lose something? Create a listing so others can help you find it.
+                    </p>
+                </div>
+
+                <!-- Option 2: Report Found Item -->
+                <div class="action-card report-found" onclick="navigateTo('found')">
+                    <div class="card-icon-container">
+                        <span>🤝</span>
+                    </div>
+                    <h3 class="card-title">Found Something?</h3>
+                    <p class="card-description">Found an item on campus? Help it find its way back home.</p>
+                </div>
+
+                <!-- Option 3: Claim Item -->
+                <div class="action-card claim-item" onclick="navigateTo('claim')">
+                    <div class="card-icon-container">
+                        <span>✨</span>
+                    </div>
+                    <h3 class="card-title">Claim Item</h3>
+                    <p class="card-description">Browse through reported found items to claim what belongs to you.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= REPORT LOST PAGE VIEW ================= -->
+    <div id="lost-page" class="lost-page-container">
+        <div class="lost-card">
+            <div class="lost-header">
+                <h1 class="lost-title">Oops! Lost Something?</h1>
+                <p class="lost-subtitle">Don't Worry, we'll help you find it.</p>
+            </div>
+
+            <!-- Form triggers custom success popup -->
+            <form class="lost-form" onsubmit="event.preventDefault(); showLostPopup();">
+
+                <!-- Row 1 -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="lost-itemName">1. Item Name</label>
+                        <input type="text" id="lost-itemName" placeholder="e.g., Blue Tupperware Bottle" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lost-category">2. Category</label>
+                        <select id="lost-category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="keys">Keys / Wallets</option>
+                            <option value="documents">ID Cards / Documents</option>
+                            <option value="stationary">Books / Stationary</option>
+                            <option value="clothing">Clothing / Accessories</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <label for="lost-description">3. Description</label>
+                    <textarea id="lost-description"
+                        placeholder="e.g., It has a Batman sticker on the front and a scratched lid."
+                        required></textarea>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="form-row" style="margin-top: 1.5rem;">
+                    <div class="input-group">
+                        <label for="lost-location">4. Location Lost</label>
+                        <input type="text" id="lost-location" placeholder="e.g., Block B Cafeteria, Table 3" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lost-dateLost">5. Date Lost</label>
+                        <input type="date" id="lost-dateLost" required />
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="form-row" style="margin-top: 1.5rem;">
+                    <div class="input-group">
+                        <label for="lost-contact">6. Contact Information</label>
+                        <input type="text" id="lost-contact" placeholder="e.g., Phone number or Email" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lost-image">7. Upload Image (Optional)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="lost-image" accept="image/*" />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="lost-submit-btn">
+                    Submit Report
+                </button>
+            </form>
+
+            <div class="back-to-dashboard">
+                <span onclick="navigateTo('mainn')">← Back to Welcome Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Custom Success Popup -->
+        <div id="lost-success-popup" class="custom-popup-overlay">
+            <div class="custom-popup-box">
+                <div class="popup-icon-container">
+                    <span>✓</span>
+                </div>
+                <div class="popup-message">Your Lost Item has been reported successfully!</div>
+                <button class="popup-btn" onclick="closeLostPopupAndNavigate()">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= REPORT FOUND PAGE VIEW ================= -->
+    <div id="found-page" class="found-page-container">
+        <div class="found-card">
+            <div class="found-header">
+                <h1 class="found-title">Awesome! You Found Something?</h1>
+                <p class="found-subtitle">Thank you for helping someone recover their belongings!</p>
+            </div>
+
+            <!-- Form triggers custom success popup -->
+            <form class="found-form" onsubmit="event.preventDefault(); showFoundPopup();">
+
+                <!-- Row 1 -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="found-itemName">1. Item Name</label>
+                        <input type="text" id="found-itemName" placeholder="e.g., Casio Calculator or Car Keys"
+                            required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="found-category">2. Category</label>
+                        <select id="found-category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="electronics">Electronics (Phone, Laptop, Calculator)</option>
+                            <option value="keys">Keys / Wallets</option>
+                            <option value="documents">ID Cards / Documents</option>
+                            <option value="stationary">Books / Stationary / Bottles</option>
+                            <option value="clothing">Clothing / Accessories</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <label for="found-description">3. Description of Condition</label>
+                    <textarea id="found-description"
+                        placeholder="e.g., Left side screen is slightly cracked, has a black case on it. Try not to give away every single unique detail to prevent false claims."
+                        required></textarea>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="form-row" style="margin-top: 1.5rem;">
+                    <div class="input-group">
+                        <label for="found-location">4. Exact Location Found</label>
+                        <input type="text" id="found-location"
+                            placeholder="e.g., Library 2nd floor, beside the printers" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="found-stored">5. Where is the item kept now?</label>
+                        <input type="text" id="found-stored"
+                            placeholder="e.g., Handed over to Admin Office or I have it with me" required />
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="form-row" style="margin-top: 1.5rem;">
+                    <div class="input-group">
+                        <label for="found-date">6. Date Found</label>
+                        <input type="date" id="found-date" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="found-contact">7. Your Contact Info</label>
+                        <input type="text" id="found-contact" placeholder="e.g., Phone No. / Email / Hostel Room No."
+                            required />
+                    </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <label for="found-image">8. Upload Image of Item (Optional but highly recommended)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="found-image" accept="image/*" />
+                    </div>
+                </div>
+
+                <button type="submit" class="found-submit-btn">
+                    Submit Found Report
+                </button>
+            </form>
+
+            <div class="back-to-dashboard">
+                <span onclick="navigateTo('mainn')">← Back to Welcome Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Custom Found Success Popup -->
+        <div id="found-success-popup" class="custom-found-popup-overlay">
+            <div class="custom-found-popup-box">
+                <div class="found-popup-icon-container">
+                    <span>✓</span>
+                </div>
+                <div class="found-popup-message">Thank you! Your Found Item has been reported successfully!</div>
+                <button class="found-popup-btn" onclick="closeFoundPopupAndNavigate()">Great!</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= CLAIM ITEM PAGE VIEW ================= -->
+    <div id="claim-page" class="claim-page-container">
+        <div class="claim-card">
+            <div class="claim-header">
+                <h1 class="claim-title">Is This Yours?</h1>
+                <p class="claim-subtitle">Provide details to verify ownership and claim your item.</p>
+            </div>
+
+            <!-- Form triggers custom success popup -->
+            <form class="claim-form" onsubmit="event.preventDefault(); showClaimPopup();">
+
+                <!-- Row 1 -->
+                <div class="input-group">
+                    <label for="claim-reference">1. Which item are you claiming?</label>
+                    <input type="text" id="claim-reference" placeholder="e.g., The Casio Calculator found in Library"
+                        required />
+                </div>
+
+                <!-- Row 2 -->
+                <div class="form-row" style="margin-top: 1.5rem;">
+                    <div class="input-group">
+                        <label for="claim-name">2. Your Full Name</label>
+                        <input type="text" id="claim-name" placeholder="e.g., John Doe" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="claim-phone">3. Your Phone No.</label>
+                        <input type="tel" id="claim-phone" placeholder="e.g., 9876543210" required />
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <label for="claim-proof">4. Proof of Ownership</label>
+                    <textarea id="claim-proof"
+                        placeholder="Please provide specific, unlisted details about the item (e.g., a scratch on the back, wallpaper on the lock screen, what's inside the wallet, serial number, etc.)"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="claim-submit-btn">
+                    Submit Claim Request
+                </button>
+            </form>
+
+            <div class="back-to-dashboard">
+                <span onclick="navigateTo('mainn')">← Back to Welcome Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Custom Claim Success Popup -->
+        <div id="claim-success-popup" class="custom-claim-popup-overlay">
+            <div class="custom-claim-popup-box">
+                <div class="claim-popup-icon-container">
+                    <span>✓</span>
+                </div>
+                <div class="claim-popup-message">Your claim request has been placed successfully! The finder will
+                    contact you.</div>
+                <button class="claim-popup-btn" onclick="closeClaimPopupAndNavigate()">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Unified Router Script -->
+    <script>
+        function navigateTo(page) {
+            // Hide all pages
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('signup-page').style.display = 'none';
+            document.getElementById('mainn-page').style.display = 'none';
+            document.getElementById('lost-page').style.display = 'none';
+            document.getElementById('found-page').style.display = 'none';
+            document.getElementById('claim-page').style.display = 'none';
+
+            // Show selected page based on layout requirement
+            if (page === 'welcome') {
+                document.getElementById('welcome-page').style.display = 'flex';
+            } else if (page === 'home') {
+                document.getElementById('home-page').style.display = 'flex';
+            } else if (page === 'login') {
+                document.getElementById('login-page').style.display = 'flex';
+            } else if (page === 'signup') {
+                document.getElementById('signup-page').style.display = 'flex';
+            } else if (page === 'mainn') {
+                if (window.currentUsername) {
+                    document.getElementById('welcome-user-name').innerText = 'Hello, ' + window.currentUsername + '!';
+                }
+                document.getElementById('mainn-page').style.display = 'flex';
+            } else if (page === 'lost') {
+                document.getElementById('lost-page').style.display = 'flex';
+            } else if (page === 'found') {
+                document.getElementById('found-page').style.display = 'flex';
+            } else if (page === 'claim') {
+                document.getElementById('claim-page').style.display = 'flex';
+            }
+
+            window.scrollTo(0, 0); // Scroll to top during navigation
+        }
+
+        // Custom Popup Functions
+        function showLostPopup() {
+            var popup = document.getElementById('lost-success-popup');
+            popup.style.display = 'flex';
+            // Trigger reflow for animation
+            void popup.offsetWidth;
+            popup.classList.add('show');
+        }
+
+        function closeLostPopupAndNavigate() {
+            var popup = document.getElementById('lost-success-popup');
+            popup.classList.remove('show');
+            setTimeout(function () {
+                popup.style.display = 'none';
+                // Reset form values if desired
+                document.querySelector('.lost-form').reset();
+                navigateTo('mainn');
+            }, 300); // Wait for transition out
+        }
+
+        function showFoundPopup() {
+            var popup = document.getElementById('found-success-popup');
+            popup.style.display = 'flex';
+            // Trigger reflow for animation
+            void popup.offsetWidth;
+            popup.classList.add('show');
+        }
+
+        function closeFoundPopupAndNavigate() {
+            var popup = document.getElementById('found-success-popup');
+            popup.classList.remove('show');
+            setTimeout(function () {
+                popup.style.display = 'none';
+                document.querySelector('.found-form').reset();
+                navigateTo('mainn');
+            }, 300); // Wait for transition out
+        }
+
+        function showClaimPopup() {
+            var popup = document.getElementById('claim-success-popup');
+            popup.style.display = 'flex';
+            // Trigger reflow for animation
+            void popup.offsetWidth;
+            popup.classList.add('show');
+        }
+
+        function closeClaimPopupAndNavigate() {
+            var popup = document.getElementById('claim-success-popup');
+            popup.classList.remove('show');
+            setTimeout(function () {
+                popup.style.display = 'none';
+                document.querySelector('.claim-form').reset();
+                navigateTo('mainn');
+            }, 300); // Wait for transition out
+        }
+    </script>
+</body>
+
+</html>
